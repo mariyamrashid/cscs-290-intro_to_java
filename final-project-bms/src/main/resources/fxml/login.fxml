@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="LoginController"
+           style="-fx-background-color: #eef2f7;">
+
+    <VBox alignment="CENTER" spacing="15"
+          maxWidth="360"
+          style="-fx-background-color: white; -fx-padding: 35; -fx-background-radius: 12;">
+
+        <Label text="Bank Management System"
+               style="-fx-font-size: 23px; -fx-font-weight: bold;"/>
+
+        <Label text="Sign in to continue"
+               style="-fx-text-fill: #666;"/>
+
+        <ComboBox fx:id="roleBox"
+                  promptText="Select account type"
+                  maxWidth="Infinity"/>
+
+        <TextField fx:id="usernameField"
+                   promptText="Username"
+                   maxWidth="Infinity"/>
+
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"
+                       maxWidth="Infinity"/>
+
+        <Button text="Login"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                style="-fx-background-color: #24476b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+        <Label fx:id="messageLabel"
+               wrapText="true"
+               style="-fx-text-fill: #c0392b;"/>
+
+    </VBox>
+</StackPane>

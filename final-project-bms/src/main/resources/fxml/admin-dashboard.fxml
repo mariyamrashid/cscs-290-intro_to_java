@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="AdminDashboardController"
+            style="-fx-background-color: #eef2f7;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-background-color: #24476b; -fx-padding: 18;">
+            <Label text="BANK MANAGEMENT SYSTEM"
+                   style="-fx-text-fill: white; -fx-font-size: 19px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel"
+                   style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            <Button text="Logout" onAction="#logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <Tab text="Overview">
+                <VBox spacing="15" alignment="CENTER"
+                      style="-fx-padding: 30;">
+                    <Label text="Administrator Dashboard"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    <Label fx:id="customerCountLabel"
+                           text="Customers: 0"/>
+                    <Label fx:id="accountCountLabel"
+                           text="Accounts: 0"/>
+                    <Button text="Refresh Overview" onAction="#refreshAll"/>
+                </VBox>
+            </Tab>
+
+            <Tab text="Customers">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <Label text="Customer Management"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <TextField fx:id="customerIdField" promptText="Customer ID"/>
+                    <TextField fx:id="customerNameField" promptText="Customer name"/>
+                    <TextField fx:id="phoneField" promptText="Phone"/>
+                    <TextField fx:id="emailField" promptText="Email"/>
+                    <TextField fx:id="addressField" promptText="Address"/>
+
+                    <Label text="Optional customer login credentials"/>
+                    <TextField fx:id="newUsernameField" promptText="Customer username"/>
+                    <PasswordField fx:id="newPasswordField" promptText="Customer password"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Add Customer" onAction="#addCustomer"/>
+                        <Button text="Search Customer" onAction="#searchCustomer"/>
+                        <Button text="Update Customer" onAction="#updateCustomer"/>
+                        <Button text="Delete Customer" onAction="#deleteCustomer"/>
+                        <Button text="Show All" onAction="#showCustomers"/>
+                    </FlowPane>
+                </VBox>
+            </Tab>
+
+            <Tab text="Accounts">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <Label text="Account Management"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <TextField fx:id="accountCustomerIdField"
+                               promptText="Customer ID"/>
+                    <TextField fx:id="accountTypeField"
+                               promptText="Account type: SAVINGS or CHECKING"/>
+                    <TextField fx:id="openingBalanceField"
+                               promptText="Opening balance"/>
+
+                    <Button text="Open Account" onAction="#openAccount"/>
+
+                    <Separator/>
+
+                    <TextField fx:id="accountNumberField"
+                               promptText="Account number"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Search Account" onAction="#searchAccount"/>
+                        <Button text="Show All Accounts" onAction="#showAccounts"/>
+                        <Button text="Freeze Account" onAction="#freezeAccount"/>
+                        <Button text="Close Account" onAction="#closeAccount"/>
+                        <Button text="Activate Account" onAction="#activateAccount"/>
+                    </FlowPane>
+                </VBox>
+            </Tab>
+
+            <Tab text="Transactions">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <Label text="Banking Transactions"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <TextField fx:id="transactionAccountField"
+                               promptText="Account number"/>
+                    <TextField fx:id="amountField"
+                               promptText="Amount"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Deposit" onAction="#deposit"/>
+                        <Button text="Withdraw" onAction="#withdraw"/>
+                        <Button text="Show Full Statement" onAction="#showStatement"/>
+                        <Button text="Show Mini Statement" onAction="#showMiniStatement"/>
+                    </FlowPane>
+
+                    <Separator/>
+
+                    <Label text="Transfer"/>
+                    <TextField fx:id="fromAccountField"
+                               promptText="From account"/>
+                    <TextField fx:id="toAccountField"
+                               promptText="To account"/>
+                    <TextField fx:id="transferAmountField"
+                               promptText="Amount"/>
+                    <Button text="Transfer" onAction="#transfer"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="5" style="-fx-padding: 12;">
+            <Label text="System Output"
+                   style="-fx-font-weight: bold;"/>
+            <TextArea fx:id="outputArea"
+                      editable="false"
+                      wrapText="true"
+                      prefRowCount="7"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="CustomerDashboardController"
+            style="-fx-background-color: #eef2f7;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: #24476b; -fx-padding: 18;">
+            <Label text="CUSTOMER BANKING"
+                   style="-fx-text-fill: white; -fx-font-size: 19px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel"
+                   style="-fx-text-fill: white;"/>
+            <Button text="Logout" onAction="#logout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <Tab text="My Profile">
+                <VBox spacing="12" style="-fx-padding: 25;">
+                    <Label text="My Profile"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold;"/>
+                    <TextArea fx:id="profileArea"
+                              editable="false"
+                              prefRowCount="8"/>
+                    <Button text="Refresh Profile" onAction="#refreshProfile"/>
+                </VBox>
+            </Tab>
+
+            <Tab text="My Accounts">
+                <VBox spacing="12" style="-fx-padding: 25;">
+                    <Label text="My Accounts"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold;"/>
+                    <Button text="Refresh Accounts" onAction="#refreshAccounts"/>
+                    <TextArea fx:id="accountsArea"
+                              editable="false"
+                              prefRowCount="12"/>
+                </VBox>
+            </Tab>
+
+            <Tab text="Transactions">
+                <VBox spacing="10" style="-fx-padding: 25;">
+                    <Label text="Transactions"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold;"/>
+
+                    <TextField fx:id="accountNumberField"
+                               promptText="Your account number"/>
+                    <TextField fx:id="amountField"
+                               promptText="Amount"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Deposit" onAction="#deposit"/>
+                        <Button text="Withdraw" onAction="#withdraw"/>
+                        <Button text="Mini Statement" onAction="#miniStatement"/>
+                        <Button text="Full Statement" onAction="#fullStatement"/>
+                    </FlowPane>
+
+                    <Separator/>
+
+                    <Label text="Transfer to another account"/>
+                    <TextField fx:id="receiverAccountField"
+                               promptText="Recipient account number"/>
+                    <TextField fx:id="transferAmountField"
+                               promptText="Transfer amount"/>
+                    <Button text="Transfer" onAction="#transfer"/>
+
+                    <TextArea fx:id="transactionArea"
+                              editable="false"
+                              prefRowCount="9"/>
+                </VBox>
+            </Tab>
+
+            <Tab text="Change Password">
+                <VBox spacing="12" style="-fx-padding: 25;">
+                    <Label text="Change Login Password"
+                           style="-fx-font-size: 21px; -fx-font-weight: bold;"/>
+                    <PasswordField fx:id="oldPasswordField"
+                                   promptText="Current password"/>
+                    <PasswordField fx:id="newPasswordField"
+                                   promptText="New password"/>
+                    <PasswordField fx:id="confirmPasswordField"
+                                   promptText="Confirm new password"/>
+                    <Button text="Change Password" onAction="#changePassword"/>
+                    <Label fx:id="passwordMessage"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>
